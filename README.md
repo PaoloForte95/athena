@@ -34,18 +34,21 @@ Install [ROS2](https://docs.ros.org/#ros-for-beginners) Jazzy following the inst
 
 # Initial Dependencies
 ```
-$ sudo apt install libabsl-dev cmake clang g++ ros-jazzy-bondcpp ros-jazzy-bond ros-jazzy-behaviortree-cpp ros-jazzy-nav2-msgs ros-jazzy-moveit_msgs ros-jazzy-control-msgs
+$ sudo apt install libabsl-dev cmake clang g++ ros-jazzy-bondcpp ros-jazzy-bond ros-jazzy-behaviortree-cpp ros-jazzy-nav2-msgs ros-jazzy-moveit-msgs ros-jazzy-control-msgs
 ```
 # Protobuf
-Install [Protobuf](https://protobuf.dev/). It is not necessary to build it inside the ROS 2 workspace.
+Install [Protobuf](https://protobuf.dev/), by running the following commands:
 ```
 $ git clone https://github.com/protocolbuffers/protobuf
 $ cd protobuf
-$ git checkout v6.31.1
-$ mkdir build  && cd build
-$ cmake .. -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -Dprotobuf_BUILD_TESTS-OFF
-$ sudo make install -j4
-$ sudo ldconfig
+$ mkdir build && cd build
+$ cmake .. \
+  -DCMAKE_BUILD_TYPE=Release \
+  -Dprotobuf_BUILD_TESTS=OFF \
+  -Dprotobuf_FORCE_FETCH_DEPENDENCIES=ON \
+  -DCMAKE_INSTALL_PREFIX=$HOME/opt/protobuf
+$ make -j$(nproc)
+$ make install
 ```
 
 # PDDL4j
@@ -89,6 +92,7 @@ $ git clone https://github.com/PaoloForte95/athena.git
 ```
 Copy the generated PDDL4J JAR file into the Athena protobuf library directory:
 ```
+$ mkdir ~/<ROS2-WS>/src/athena/planning/athena_planning_core/lib/
 $ cp <path/to/pddl4j>/build/libs/pddl4j-4.0.0.jar ~/<ROS2-WS>/src/athena/planning/athena_planning_core/lib/
 $ cp <path/to/pddl4j>/build/libs/pddl4j-4.0.0.jar ~/<ROS2-WS>/src/athena/planning/athena_protobuf/lib/
 ```
