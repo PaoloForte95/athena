@@ -172,7 +172,7 @@ ros2 launch athena_launch planning_launch.py
 ```
 3) In a new terminal, run the instruction publisher:
 ```
-python3 src/athena/publish_instruction.py
+python3 src/athena/bringup/publish_instruction.py
 ```
 And type the instruction, i.e., the task for the robot to execute
 
