@@ -41,7 +41,7 @@ task_planner_server:
       plan_filename: "plan.pddl"
       proto_filename: "ExePlan.data"
     optimization:
-      enabled: True
+      enabled: False
       paths_filename: "/home/pofe/planning_ws/src/athena/bringup/path_costs.csv"
       time_limit: 10.0
       max_attempts: 10
