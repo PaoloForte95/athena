@@ -134,7 +134,7 @@ source <path/to/venv/bin/activate>
 ```
 Install the required dependencies:
 ```
-pip install openai "opencv-python==4.10.0.84" google-genai pillow pyyaml setuptools ollama
+pip install openai "opencv-python==4.10.0.84" google-genai pillow pyyaml setuptools ollama jinja2 typeguard
 ```
 
 # Set up for api keys.
