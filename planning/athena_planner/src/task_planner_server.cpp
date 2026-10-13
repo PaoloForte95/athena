@@ -454,6 +454,11 @@ bool TaskPlannerServer::loadOptimizationParameters()
   get_parameter("optimization.enabled", optimization_enabled_);
   get_parameter("optimization.paths_filename", optimization_paths_filename_);
 
+  if(!optimization_enabled_) {
+    RCLCPP_WARN(get_logger(), "Plan optimization is disabled.");
+    return true;
+  }
+
   if (!optimization_paths_filename_.empty()) {
     std::ifstream paths(optimization_paths_filename_);
     if (!paths.good()) {
@@ -464,8 +469,6 @@ bool TaskPlannerServer::loadOptimizationParameters()
     }
   }
 
-  RCLCPP_INFO(
-    get_logger(), "Plan optimization %s", optimization_enabled_ ? "enabled" : "disabled");
   RCLCPP_INFO(
     get_logger(), "Optimization paths file: %s",
     optimization_paths_filename_.empty() ? "none (default costs)" :
