@@ -1,20 +1,19 @@
 plugins {
-  id 'com.github.johnrengelman.shadow' version '8.1.0'
-  id "com.google.protobuf" version "0.9.5"
+  id 'java'
+  id 'eclipse'
+  id 'application'
+  id 'maven-publish'
+  id 'com.google.protobuf' version '0.10.0'
+  id 'com.gradleup.shadow' version '9.3.1'
 }
-
-
-
-apply plugin: 'java'
-apply plugin: 'eclipse'
-apply plugin: 'com.google.protobuf'
-apply plugin: 'application'
-apply plugin: 'maven-publish'
-apply plugin: 'application'
 
 group = 'org.athena'
 version = '0.1.0'
-sourceCompatibility = '16'
+
+java {
+  sourceCompatibility = JavaVersion.VERSION_16
+  targetCompatibility = JavaVersion.VERSION_16
+}
 
 application {
   // Define the main class for the application.
@@ -24,26 +23,24 @@ application {
 repositories {
   mavenLocal()
   mavenCentral()
-  jcenter()
-  maven { url 'https://jitpack.io' }
+  maven { url = 'https://jitpack.io' }
 }
 
 
 dependencies {
-  implementation 'com.google.protobuf:protobuf-gradle-plugin:0.9.5'
   implementation 'info.picocli:picocli:4.7.1'
 
   implementation 'com.google.ortools:ortools-java:9.15.6755'
-  implementation 'com.google.protobuf:protobuf-java:4.31.1'
+  implementation 'com.google.protobuf:protobuf-java:4.33.1'
   
   //For interface with OMPL
   implementation 'net.java.dev.jna:jna:4.4.0'
   implementation 'org.jgrapht:jgrapht-core:1.5.1'
   implementation 'org.jgrapht:jgrapht-ext:1.5.1'
   implementation 'com.github.jgraph:jgraphx:v4.0.6'
-  implementation 'io.grpc:grpc-netty-shaded:1.35.0'
-  implementation 'io.grpc:grpc-protobuf:1.35.0'
-  implementation 'io.grpc:grpc-stub:1.35.0'
+  implementation 'io.grpc:grpc-netty-shaded:1.83.1'
+  implementation 'io.grpc:grpc-protobuf:1.83.1'
+  implementation 'io.grpc:grpc-stub:1.83.1'
   implementation 'javax.json:javax.json-api:1.1.4'
   implementation 'org.glassfish:javax.json:1.1.4'
 
@@ -58,34 +55,17 @@ dependencies {
 
 protobuf {
   protoc {
-     //artifact = "com.google.protobuf:protoc:3.21.12"
-     artifact = "com.google.protobuf:protoc:4.31.1"
+     artifact = "com.google.protobuf:protoc:4.33.1"
   }
   
   generateProtoTasks {
-    all().each { task ->
+    all().configureEach { task ->
       task.builtins {
         java {}
-        cpp {}
       }
     } 
   }
 }
-
-
-sourceSets {
-    main {
-        // proto{
-        //    // In addition to the default 'src/main/proto'
-        //    //srcDir 'src/main/protobuf'
-        // }
-        java {
-            //srcDirs = ['src/main/java']
-            srcDirs 'build/generated/sources/proto/main/java'            
-        }
-   }
-}
-
 
 
 // Default Output to build/libs/shadow.jar
@@ -99,7 +79,7 @@ shadowJar {
 
 jar {
   manifest {
-    attributes 'Main-Class': application.mainClass
+    attributes 'Main-Class': application.mainClass.get()
   }
 }
 

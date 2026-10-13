@@ -9,7 +9,6 @@ endif()
 find_package(ament_cmake REQUIRED)
 find_package(Protobuf REQUIRED)
 find_package(athena_msgs REQUIRED)
-find_package(absl REQUIRED)
 
 
 set(library_name ${PROJECT_NAME}_core)
